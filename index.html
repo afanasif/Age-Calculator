@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Age Calculator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <header class="calculator-header">
+            <div class="header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <h2>Age Calculator</h2>
+            <p>Enter your birth details to calculate your precise lifetime metrics</p>
+        </header>
+
+        <form id="calculator-form" onsubmit="event.preventDefault(); startAgeCalculation();">
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="day">Day</label>
+                    <input type="number" id="day" placeholder="DD" min="1" max="31" required autocomplete="off">
+                    <span class="error-text" id="day-error">Invalid day</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="month">Month</label>
+                    <input type="number" id="month" placeholder="MM" min="1" max="12" required autocomplete="off">
+                    <span class="error-text" id="month-error">Invalid month</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Year</label>
+                    <input type="number" id="year" placeholder="YYYY" min="1900" max="2100" required autocomplete="off">
+                    <span class="error-text" id="year-error">Must be in the past</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-calculate">
+                <span>Calculate Precise Age</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </form>
+
+        <!-- Error Feedback Area -->
+        <div class="general-error" id="general-error"></div>
+
+        <!-- Results Dashboard (Hidden by Default) -->
+        <div class="results-dashboard" id="results-dashboard">
+            <div class="results-grid">
+                <!-- Years -->
+                <div class="result-card">
+                    <span class="result-number" id="result-years">00</span>
+                    <span class="result-label">Years Old</span>
+                </div>
+                <!-- Months -->
+                <div class="result-card">
+                    <span class="result-number" id="result-months">00</span>
+                    <span class="result-label">Months</span>
+                </div>
+                <!-- Days -->
+                <div class="result-card">
+                    <span class="result-number" id="result-days">00</span>
+                    <span class="result-label">Days</span>
+                </div>
+            </div>
+
+            <!-- Ticking Live Counters -->
+            <div class="live-ticker-section">
+                <h3>Lifetime Ticker (Real-time)</h3>
+                <div class="ticker-grid">
+                    <div class="ticker-item">
+                        <span id="ticker-hours">00</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="ticker-item">
+                        <span id="ticker-minutes">00</span>
+                        <label>Minutes</label>
+                    </div>
+                    <div class="ticker-item">
+                        <span id="ticker-seconds">00</span>
+                        <label>Seconds</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fun-metrics">
+                <p>💡 You have lived for approximately <strong id="total-days-lived">0</strong> days!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="file.js"></script>
+</body>
+</html>
